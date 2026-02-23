@@ -109,7 +109,7 @@
                 <div class="mb-5">
                     <div class="flex justify-between items-center mb-2">
                         <label class="font-medium flex items-center gap-2 text-sm">
-                            <i data-lucide="utensils" class="w-4 h-4 text-orange-400"></i> Meat Meals (Weekly)
+                            <i data-lucide="utensils" class="w-4 h-4 text-orange-400"></i> Meals (Weekly)
                         </label>
                         <div class="flex items-center gap-2">
                             <span class="text-xs text-slate-400">Meat</span>
@@ -121,7 +121,7 @@
                         </div>
                     </div>
                     <div class="flex justify-end mb-1">
-                        <span id="meat-val" class="text-sky-400 font-bold text-sm">10 meals</span>
+                        <span id="meat-val" class="text-sky-400 font-bold text-sm">10 meat / 11 veg</span>
                     </div>
                     <input type="range" id="meat-slider" min="0" max="21" value="10" class="w-full h-2 bg-slate-700 rounded-lg appearance-none cursor-pointer">
                     <p class="text-xs text-slate-500 mt-1">Agriculture dominates global water use. Meat requires vastly more water than veg.</p>
@@ -386,19 +386,21 @@
             const aiVal = parseInt(inputs.ai.value);
             const pcVal = parseInt(inputs.pc.value);
             const carVal = parseInt(inputs.car.value);
-            const meatWeekly = parseInt(inputs.meat.value);
+            const sliderMeals = parseInt(inputs.meat.value);
             const showerMins = parseInt(inputs.shower.value);
             const lawnWeekly = parseInt(inputs.lawn.value);
             const desalPct = parseInt(inputs.desal.value);
+            
+            // Diet Calculation: Slider represents meals of the selected diet type
+            const isVeg = toggles.veg.checked;
+            const meatWeekly = isVeg ? (21 - sliderMeals) : sliderMeals;
+            const vegWeekly = isVeg ? sliderMeals : (21 - sliderMeals);
 
             // Update Labels
             displays.ai.innerText = `${aiVal} prompts`;
             displays.pc.innerText = `${pcVal} hours`;
             displays.car.innerText = `${carVal} miles`;
-            displays.meat.innerText = `${meatWeekly} meals`;
-            displays.shower.innerText = `${showerMins} mins`;
-            displays.lawn.innerText = `${lawnWeekly} mins`;
-            displays.desal.innerText = `${desalPct}%`;
+            displays.meat.innerText = `${meatWeekly} meat / ${vegWeekly} veg`;
 
             // Calculate Liters Daily
             const aiWater = aiVal * RATES.ai;
@@ -407,8 +409,6 @@
             const showerWater = toggles.lowflow.checked ? (showerMins * RATES.shower_low) : (showerMins * RATES.shower_std);
             const lawnWater = toggles.drip.checked ? ((lawnWeekly * RATES.lawn_drip) / 7) : ((lawnWeekly * RATES.lawn_std) / 7);
             
-            // Diet Calculation: (Meat meals * meat footprint) + (Veg meals * veg footprint) divided by 7 days
-            const vegWeekly = 21 - meatWeekly;
             const dietWater = ((meatWeekly * RATES.meat) + (vegWeekly * RATES.veg)) / 7;
 
             const totalDaily = aiWater + pcWater + carWater + showerWater + lawnWater + dietWater;
@@ -467,26 +467,10 @@
 
         // Event Listeners
         const allInputs = [inputs.ai, inputs.pc, inputs.car, inputs.meat, inputs.shower, inputs.lawn, inputs.desal];
-        const allToggles = [toggles.ev, toggles.lowflow, toggles.drip];
+        const allToggles = [toggles.ev, toggles.lowflow, toggles.drip, toggles.veg];
 
         allInputs.forEach(input => input.addEventListener('input', calculateFootprint));
         allToggles.forEach(toggle => toggle.addEventListener('change', calculateFootprint));
-
-        // Vegetarian Toggle Logic
-        let previousMeatValue = 10;
-        toggles.veg.addEventListener('change', (e) => {
-            if (e.target.checked) {
-                previousMeatValue = parseInt(inputs.meat.value) > 0 ? parseInt(inputs.meat.value) : 10;
-                inputs.meat.value = 0;
-            } else {
-                inputs.meat.value = previousMeatValue;
-            }
-            calculateFootprint();
-        });
-
-        inputs.meat.addEventListener('input', (e) => {
-            toggles.veg.checked = parseInt(e.target.value) === 0;
-        });
 
         // Init
         document.addEventListener('DOMContentLoaded', () => {
