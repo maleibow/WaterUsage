@@ -30,6 +30,11 @@
         .toggle-checkbox:checked + .toggle-label {
             background-color: #38bdf8;
         }
+        /* Scrollbar Styling */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0f172a; }
+        ::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #475569; }
     </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -41,11 +46,11 @@
                 <i data-lucide="droplets" class="text-sky-400 w-8 h-8"></i>
                 <div>
                     <h1 class="text-2xl font-bold text-white tracking-tight">HydroImpact Visualizer</h1>
-                    <p class="text-sm text-slate-400">Modeling Technology's Hidden Water Footprint</p>
+                    <p class="text-sm text-slate-400">Modeling Technology, Diet & Daily Water Footprints</p>
                 </div>
             </div>
             <div class="text-right text-xs text-slate-500 max-w-sm hidden md:block">
-                Based on baseline models from <span class="text-slate-300">FAO Aquastat</span> & <span class="text-slate-300">Our World in Data</span>. Live global usage aggregation is simulated for visualization.
+                Based on baseline models from <a href="https://www.fao.org/aquastat/en/" target="_blank" class="text-sky-400 hover:underline">FAO Aquastat</a> & Our World in Data. Live global usage aggregation is simulated.
             </div>
         </div>
     </header>
@@ -54,96 +59,159 @@
     <main class="flex-grow p-4 md:p-6 lg:p-8 max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-6">
         
         <!-- Controls Section -->
-        <section class="lg:col-span-5 space-y-4">
+        <section class="lg:col-span-5 space-y-6 h-[85vh] overflow-y-auto pr-2 pb-10">
+            
+            <!-- Category: Tech & Transport -->
             <div class="glass-panel rounded-2xl p-6">
-                <h2 class="text-xl font-semibold mb-2 flex items-center gap-2">
-                    <i data-lucide="sliders" class="w-5 h-5 text-sky-400"></i>
-                    Your Daily Behaviors
+                <h2 class="text-lg font-semibold mb-4 flex items-center gap-2 border-b border-slate-700 pb-2">
+                    <i data-lucide="smartphone" class="w-5 h-5 text-sky-400"></i>
+                    Tech & Transport
                 </h2>
-                <p class="text-sm text-slate-400 mb-6">Adjust the sliders to see how everyday technologies drain or save local water tables globally.</p>
 
-                <!-- AI Usage -->
-                <div class="mb-6">
+                <div class="mb-5">
                     <div class="flex justify-between items-end mb-2">
-                        <label class="font-medium flex items-center gap-2">
-                            <i data-lucide="bot" class="w-4 h-4 text-purple-400"></i>
-                            AI Queries (ChatGPT, etc.)
+                        <label class="font-medium flex items-center gap-2 text-sm">
+                            <i data-lucide="bot" class="w-4 h-4 text-purple-400"></i> AI Queries
                         </label>
-                        <span id="ai-val" class="text-sky-400 font-bold">20 prompts</span>
+                        <span id="ai-val" class="text-sky-400 font-bold text-sm">20 prompts</span>
                     </div>
                     <input type="range" id="ai-slider" min="0" max="100" value="20" class="w-full h-2 bg-slate-700 rounded-lg appearance-none cursor-pointer">
-                    <p class="text-xs text-slate-500 mt-1">Datacenters consume ~500ml of fresh water for cooling per 10-50 prompts.</p>
                 </div>
 
-                <!-- Computer Usage -->
-                <div class="mb-6">
+                <div class="mb-5">
                     <div class="flex justify-between items-end mb-2">
-                        <label class="font-medium flex items-center gap-2">
-                            <i data-lucide="monitor" class="w-4 h-4 text-blue-400"></i>
-                            Computer/Screen Time
+                        <label class="font-medium flex items-center gap-2 text-sm">
+                            <i data-lucide="monitor" class="w-4 h-4 text-blue-400"></i> Screen Time
                         </label>
-                        <span id="pc-val" class="text-sky-400 font-bold">6 hours</span>
+                        <span id="pc-val" class="text-sky-400 font-bold text-sm">6 hours</span>
                     </div>
                     <input type="range" id="pc-slider" min="0" max="24" value="6" class="w-full h-2 bg-slate-700 rounded-lg appearance-none cursor-pointer">
-                    <p class="text-xs text-slate-500 mt-1">Grid electricity generation uses water for thermoelectric cooling (~1.5 L/kWh).</p>
                 </div>
 
-                <!-- Driving -->
-                <div class="mb-6">
+                <div class="mb-5">
                     <div class="flex justify-between items-end mb-2">
-                        <label class="font-medium flex items-center gap-2">
-                            <i data-lucide="car" class="w-4 h-4 text-red-400"></i>
-                            Driving Distance
+                        <label class="font-medium flex items-center gap-2 text-sm">
+                            <i data-lucide="car" class="w-4 h-4 text-red-400"></i> Driving Distance
                         </label>
-                        <span id="car-val" class="text-sky-400 font-bold">15 miles</span>
+                        <span id="car-val" class="text-sky-400 font-bold text-sm">15 miles</span>
                     </div>
                     <input type="range" id="car-slider" min="0" max="100" value="15" class="w-full h-2 bg-slate-700 rounded-lg appearance-none cursor-pointer">
-                    <p class="text-xs text-slate-500 mt-1">Refining gasoline uses ~0.5L to 1L of water per mile driven.</p>
                 </div>
+            </div>
 
-                <!-- Plastic Containers -->
-                <div class="mb-6">
-                    <div class="flex justify-between items-end mb-2">
-                        <label class="font-medium flex items-center gap-2">
-                            <i data-lucide="cup-soda" class="w-4 h-4 text-emerald-400"></i>
-                            Plastic Containers Used
+            <!-- Category: Home & Diet -->
+            <div class="glass-panel rounded-2xl p-6">
+                <h2 class="text-lg font-semibold mb-4 flex items-center gap-2 border-b border-slate-700 pb-2">
+                    <i data-lucide="home" class="w-5 h-5 text-emerald-400"></i>
+                    Home & Diet
+                </h2>
+
+                <div class="mb-5">
+                    <div class="flex justify-between items-center mb-2">
+                        <label class="font-medium flex items-center gap-2 text-sm">
+                            <i data-lucide="utensils" class="w-4 h-4 text-orange-400"></i> Meat Meals (Weekly)
                         </label>
-                        <span id="plastic-val" class="text-sky-400 font-bold">2 items</span>
-                    </div>
-                    <input type="range" id="plastic-slider" min="0" max="10" value="2" class="w-full h-2 bg-slate-700 rounded-lg appearance-none cursor-pointer">
-                    <p class="text-xs text-slate-500 mt-1">Manufacturing one standard plastic bottle requires ~5.3 liters of water.</p>
-                </div>
-
-                <!-- Lightbulbs Toggle -->
-                <div class="mb-4 pt-4 border-t border-slate-700">
-                    <div class="flex justify-between items-center">
-                        <div>
-                            <label class="font-medium flex items-center gap-2">
-                                <i data-lucide="lightbulb" class="w-4 h-4 text-yellow-400"></i>
-                                Lighting Type
-                            </label>
-                            <p class="text-xs text-slate-500 mt-1">Switching to LEDs drastically cuts electricity water footprint.</p>
-                        </div>
-                        <div class="relative inline-block w-16 mr-2 align-middle select-none transition duration-200 ease-in">
-                            <input type="checkbox" name="toggle" id="led-toggle" class="toggle-checkbox absolute block w-8 h-8 rounded-full bg-white border-4 appearance-none cursor-pointer transition-transform duration-200 ease-in-out z-10"/>
-                            <label for="led-toggle" class="toggle-label block overflow-hidden h-8 rounded-full bg-slate-600 cursor-pointer transition-colors duration-200 ease-in-out"></label>
+                        <div class="flex items-center gap-2">
+                            <span class="text-xs text-slate-400">Meat</span>
+                            <div class="relative inline-block w-10 align-middle select-none">
+                                <input type="checkbox" id="veg-toggle" class="toggle-checkbox absolute block w-5 h-5 rounded-full bg-white border-4 appearance-none cursor-pointer"/>
+                                <label for="veg-toggle" class="toggle-label block overflow-hidden h-5 rounded-full bg-slate-600 cursor-pointer transition-colors duration-200 ease-in-out"></label>
+                            </div>
+                            <span class="text-xs text-emerald-400 font-medium">Veg</span>
                         </div>
                     </div>
-                    <div class="flex justify-end mt-1 text-xs text-slate-400 font-medium">
-                        <span id="led-status">Using Incandescent</span>
+                    <div class="flex justify-end mb-1">
+                        <span id="meat-val" class="text-sky-400 font-bold text-sm">10 meals</span>
+                    </div>
+                    <input type="range" id="meat-slider" min="0" max="21" value="10" class="w-full h-2 bg-slate-700 rounded-lg appearance-none cursor-pointer">
+                    <p class="text-xs text-slate-500 mt-1">Agriculture dominates global water use. Meat requires vastly more water than veg.</p>
+                </div>
+
+                <div class="mb-5">
+                    <div class="flex justify-between items-end mb-2">
+                        <label class="font-medium flex items-center gap-2 text-sm">
+                            <i data-lucide="bath" class="w-4 h-4 text-cyan-400"></i> Shower Duration
+                        </label>
+                        <span id="shower-val" class="text-sky-400 font-bold text-sm">10 mins</span>
+                    </div>
+                    <input type="range" id="shower-slider" min="0" max="30" value="10" class="w-full h-2 bg-slate-700 rounded-lg appearance-none cursor-pointer">
+                </div>
+
+                <div class="mb-5">
+                    <div class="flex justify-between items-end mb-2">
+                        <label class="font-medium flex items-center gap-2 text-sm">
+                            <i data-lucide="sprout" class="w-4 h-4 text-green-400"></i> Lawn Watering (Weekly)
+                        </label>
+                        <span id="lawn-val" class="text-sky-400 font-bold text-sm">60 mins</span>
+                    </div>
+                    <input type="range" id="lawn-slider" min="0" max="180" step="10" value="60" class="w-full h-2 bg-slate-700 rounded-lg appearance-none cursor-pointer">
+                </div>
+            </div>
+
+            <!-- Category: Mitigation & Efficiency -->
+            <div class="glass-panel rounded-2xl p-6 border border-sky-500/30">
+                <h2 class="text-lg font-semibold mb-4 flex items-center gap-2 border-b border-slate-700 pb-2">
+                    <i data-lucide="shield-check" class="w-5 h-5 text-sky-400"></i>
+                    Mitigation Techniques
+                </h2>
+
+                <!-- EV Toggle -->
+                <div class="flex justify-between items-center mb-4">
+                    <div>
+                        <label class="font-medium flex items-center gap-2 text-sm">Drive Electric (EV)</label>
+                        <p class="text-xs text-slate-500">Bypasses gas refining footprint.</p>
+                    </div>
+                    <div class="relative inline-block w-12 align-middle select-none">
+                        <input type="checkbox" id="ev-toggle" class="toggle-checkbox absolute block w-6 h-6 rounded-full bg-white border-4 appearance-none cursor-pointer"/>
+                        <label for="ev-toggle" class="toggle-label block overflow-hidden h-6 rounded-full bg-slate-600 cursor-pointer"></label>
                     </div>
                 </div>
 
+                <!-- Low-Flow Toggle -->
+                <div class="flex justify-between items-center mb-4">
+                    <div>
+                        <label class="font-medium flex items-center gap-2 text-sm">Low-Flow Fixtures</label>
+                        <p class="text-xs text-slate-500">Halves shower water use.</p>
+                    </div>
+                    <div class="relative inline-block w-12 align-middle select-none">
+                        <input type="checkbox" id="lowflow-toggle" class="toggle-checkbox absolute block w-6 h-6 rounded-full bg-white border-4 appearance-none cursor-pointer"/>
+                        <label for="lowflow-toggle" class="toggle-label block overflow-hidden h-6 rounded-full bg-slate-600 cursor-pointer"></label>
+                    </div>
+                </div>
+
+                <!-- Drip Irrigation Toggle -->
+                <div class="flex justify-between items-center mb-6">
+                    <div>
+                        <label class="font-medium flex items-center gap-2 text-sm">Drip Irrigation</label>
+                        <p class="text-xs text-slate-500">Targeted watering for plants/lawns.</p>
+                    </div>
+                    <div class="relative inline-block w-12 align-middle select-none">
+                        <input type="checkbox" id="drip-toggle" class="toggle-checkbox absolute block w-6 h-6 rounded-full bg-white border-4 appearance-none cursor-pointer"/>
+                        <label for="drip-toggle" class="toggle-label block overflow-hidden h-6 rounded-full bg-slate-600 cursor-pointer"></label>
+                    </div>
+                </div>
+
+                <!-- Macro: Desalination -->
+                <div class="pt-4 border-t border-slate-700">
+                    <div class="flex justify-between items-end mb-2">
+                        <label class="font-medium flex items-center gap-2 text-sm text-sky-300">
+                            <i data-lucide="waves" class="w-4 h-4"></i> Global Desalination Capacity
+                        </label>
+                        <span id="desal-val" class="text-sky-400 font-bold text-sm">10%</span>
+                    </div>
+                    <input type="range" id="desal-slider" min="0" max="100" value="10" class="w-full h-2 bg-sky-900 rounded-lg appearance-none cursor-pointer">
+                    <p class="text-xs text-slate-400 mt-2">Macro-technique: Increases baseline availability in the long-term stress chart, offsetting withdrawals.</p>
+                </div>
             </div>
 
             <!-- Global Context Data Sources -->
             <div class="glass-panel rounded-2xl p-5 text-sm">
                 <h3 class="font-semibold text-slate-200 mb-2 flex items-center gap-2">
-                    <i data-lucide="satellite" class="w-4 h-4"></i> Data Methodologies
+                    <i data-lucide="satellite" class="w-4 h-4"></i> Live Data Methodologies
                 </h3>
                 <ul class="space-y-2 text-slate-400 list-disc pl-4">
-                    <li><strong class="text-slate-300">Availability:</strong> Physical water tracking relies on platforms like <a href="#" class="text-sky-400 hover:underline">Global Water Watch (WRI)</a> and <a href="#" class="text-sky-400 hover:underline">NASA Measurements</a>.</li>
-                    <li><strong class="text-slate-300">Usage Challenge:</strong> Centralized, real-time global usage metering does not exist. We model usage using annual baselines from <a href="#" class="text-sky-400 hover:underline">FAO Aquastat</a>.</li>
+                    <li><strong class="text-slate-300">Availability:</strong> Physical water tracking relies on platforms like <a href="https://www.globalwaterwatch.earth/" target="_blank" class="text-sky-400 hover:underline">Global Water Watch (WRI)</a> and <a href="https://appliedsciences.nasa.gov/what-we-do/water-resources" target="_blank" class="text-sky-400 hover:underline">NASA Earth Sciences</a>.</li>
+                    <li><strong class="text-slate-300">Usage Challenge:</strong> Centralized real-time usage metering doesn't exist globally. We model this using baselines from <a href="https://www.fao.org/aquastat/en/" target="_blank" class="text-sky-400 hover:underline">FAO Aquastat</a>.</li>
                 </ul>
             </div>
         </section>
@@ -155,11 +223,11 @@
             <div class="grid grid-cols-2 gap-4">
                 <div class="glass-panel rounded-2xl p-6 text-center relative overflow-hidden">
                     <div class="absolute inset-0 bg-blue-500/10"></div>
-                    <p class="text-sm text-slate-400 mb-1 relative z-10">Your Daily Hidden Water</p>
+                    <p class="text-sm text-slate-400 mb-1 relative z-10">Your Daily Total Footprint</p>
                     <div class="text-4xl font-bold text-white relative z-10 mb-2">
                         <span id="daily-total">0</span> <span class="text-xl text-sky-400">Liters</span>
                     </div>
-                    <p class="text-xs text-slate-500 relative z-10">Indirect water consumption</p>
+                    <p class="text-xs text-slate-500 relative z-10">Direct & Indirect consumption</p>
                 </div>
                 
                 <div class="glass-panel rounded-2xl p-6 text-center relative overflow-hidden">
@@ -173,8 +241,9 @@
             </div>
 
             <!-- Chart 1: Breakdown -->
-            <div class="glass-panel rounded-2xl p-6 flex-grow">
-                <h3 class="text-lg font-semibold mb-4 text-center">Daily Footprint Breakdown</h3>
+            <div class="glass-panel rounded-2xl p-6">
+                <h3 class="text-lg font-semibold mb-2 text-center">Daily Footprint Breakdown</h3>
+                <p class="text-xs text-slate-400 text-center mb-4">Notice how dietary choices often dwarf technological water use.</p>
                 <div class="relative h-64 w-full">
                     <canvas id="breakdownChart"></canvas>
                 </div>
@@ -189,7 +258,7 @@
                 <div class="relative h-64 w-full">
                     <canvas id="impactChart"></canvas>
                 </div>
-                <p class="text-xs text-slate-500 mt-4 text-center">Visualizes how these behaviors accelerate the gap between renewable freshwater availability and industrial/municipal withdrawal.</p>
+                <p class="text-xs text-slate-500 mt-4 text-center">Visualizes the gap between renewable freshwater (blue line, modifiable via Desalination) and human withdrawal (red line, driven by your daily habits).</p>
             </div>
 
         </section>
@@ -200,30 +269,45 @@
         lucide.createIcons();
 
         // Data conversion rates (Liters per unit)
+        // Values approximate historical scientific baselines
         const RATES = {
-            ai: 0.015,       // Liters per 1 prompt (approx 15ml per prompt for datacenter cooling)
-            pc: 1.5,         // Liters per hour of computing (thermoelectric power footprint)
-            car: 0.8,        // Liters per mile driven (gasoline refining footprint)
-            plastic: 5.3,    // Liters per 1 plastic container manufactured
-            light_inc: 0.9,  // Liters per hour (60W bulb)
-            light_led: 0.15  // Liters per hour (10W LED)
+            ai: 0.015,         // Liters per 1 prompt
+            pc: 1.5,           // Liters per hour computing
+            car_gas: 0.8,      // Liters per mile (gas refining)
+            car_ev: 0.2,       // Liters per mile (EV grid footprint)
+            shower_std: 9,     // Liters per min (Standard)
+            shower_low: 4.5,   // Liters per min (Low-flow)
+            meat: 2200,        // Liters per average meat meal (beef/pork/chicken blend)
+            veg: 300,          // Liters per average plant-based meal
+            lawn_std: 15,      // Liters per min (Standard Sprinkler)
+            lawn_drip: 5       // Liters per min (Drip irrigation)
         };
 
         // DOM Elements
-        const sliders = {
+        const inputs = {
             ai: document.getElementById('ai-slider'),
             pc: document.getElementById('pc-slider'),
             car: document.getElementById('car-slider'),
-            plastic: document.getElementById('plastic-slider')
+            meat: document.getElementById('meat-slider'),
+            shower: document.getElementById('shower-slider'),
+            lawn: document.getElementById('lawn-slider'),
+            desal: document.getElementById('desal-slider')
         };
-        const values = {
+        const toggles = {
+            ev: document.getElementById('ev-toggle'),
+            lowflow: document.getElementById('lowflow-toggle'),
+            drip: document.getElementById('drip-toggle'),
+            veg: document.getElementById('veg-toggle')
+        };
+        const displays = {
             ai: document.getElementById('ai-val'),
             pc: document.getElementById('pc-val'),
             car: document.getElementById('car-val'),
-            plastic: document.getElementById('plastic-val')
+            meat: document.getElementById('meat-val'),
+            shower: document.getElementById('shower-val'),
+            lawn: document.getElementById('lawn-val'),
+            desal: document.getElementById('desal-val')
         };
-        const ledToggle = document.getElementById('led-toggle');
-        const ledStatus = document.getElementById('led-status');
         const dailyTotalEl = document.getElementById('daily-total');
         const globalTotalEl = document.getElementById('global-total');
 
@@ -232,7 +316,6 @@
 
         // Initialize Charts
         function initCharts() {
-            // Global Chart.js defaults
             Chart.defaults.color = '#94a3b8';
             Chart.defaults.font.family = 'Inter';
 
@@ -240,15 +323,15 @@
             breakdownChart = new Chart(ctxBreakdown, {
                 type: 'doughnut',
                 data: {
-                    labels: ['AI Usage', 'Computing', 'Driving', 'Plastics', 'Lighting (8 hrs)'],
+                    labels: ['Tech Use', 'Transport', 'Diet (Ag)', 'Showering', 'Lawn Care'],
                     datasets: [{
                         data: [0, 0, 0, 0, 0],
                         backgroundColor: [
-                            '#c084fc', // Purple
-                            '#60a5fa', // Blue
-                            '#f87171', // Red
-                            '#34d399', // Emerald
-                            '#facc15'  // Yellow
+                            '#c084fc', // Tech
+                            '#f87171', // Transport
+                            '#fb923c', // Diet
+                            '#38bdf8', // Shower
+                            '#34d399'  // Lawn
                         ],
                         borderWidth: 0,
                         hoverOffset: 4
@@ -257,10 +340,8 @@
                 options: {
                     responsive: true,
                     maintainAspectRatio: false,
-                    plugins: {
-                        legend: { position: 'right' }
-                    },
-                    cutout: '70%'
+                    plugins: { legend: { position: 'right' } },
+                    cutout: '65%'
                 }
             });
 
@@ -271,16 +352,16 @@
                     labels: ['2020', '2025', '2030', '2035', '2040', '2045', '2050'],
                     datasets: [
                         {
-                            label: 'Baseline Water Availability',
-                            data: [100, 98, 95, 91, 88, 85, 80], // Simulated index
+                            label: 'Available Freshwater Capacity',
+                            data: [100, 98, 95, 91, 88, 85, 80],
                             borderColor: '#38bdf8',
                             backgroundColor: 'rgba(56, 189, 248, 0.1)',
                             fill: true,
                             tension: 0.4
                         },
                         {
-                            label: 'Projected Withdrawal (Based on Habits)',
-                            data: [60, 65, 70, 75, 80, 85, 90], // Will be updated dynamically
+                            label: 'Projected Withdrawal',
+                            data: [60, 65, 70, 75, 80, 85, 90],
                             borderColor: '#f43f5e',
                             borderDash: [5, 5],
                             tension: 0.4
@@ -292,10 +373,8 @@
                     maintainAspectRatio: false,
                     scales: {
                         y: {
-                            beginAtZero: false,
-                            min: 40,
-                            max: 120,
-                            title: { display: true, text: 'Water Index (Arbitrary Units)' }
+                            min: 40, max: 130,
+                            title: { display: true, text: 'Water Index' }
                         }
                     }
                 }
@@ -303,59 +382,70 @@
         }
 
         function calculateFootprint() {
-            const aiVal = parseInt(sliders.ai.value);
-            const pcVal = parseInt(sliders.pc.value);
-            const carVal = parseInt(sliders.car.value);
-            const plasticVal = parseInt(sliders.plastic.value);
-            const isLed = ledToggle.checked;
+            // Get Values
+            const aiVal = parseInt(inputs.ai.value);
+            const pcVal = parseInt(inputs.pc.value);
+            const carVal = parseInt(inputs.car.value);
+            const meatWeekly = parseInt(inputs.meat.value);
+            const showerMins = parseInt(inputs.shower.value);
+            const lawnWeekly = parseInt(inputs.lawn.value);
+            const desalPct = parseInt(inputs.desal.value);
 
             // Update Labels
-            values.ai.innerText = `${aiVal} prompts`;
-            values.pc.innerText = `${pcVal} hours`;
-            values.car.innerText = `${carVal} miles`;
-            values.plastic.innerText = `${plasticVal} items`;
-            ledStatus.innerText = isLed ? 'Using LEDs (Saving Water)' : 'Using Incandescent';
-            ledStatus.className = isLed ? 'text-emerald-400' : 'text-yellow-500';
+            displays.ai.innerText = `${aiVal} prompts`;
+            displays.pc.innerText = `${pcVal} hours`;
+            displays.car.innerText = `${carVal} miles`;
+            displays.meat.innerText = `${meatWeekly} meals`;
+            displays.shower.innerText = `${showerMins} mins`;
+            displays.lawn.innerText = `${lawnWeekly} mins`;
+            displays.desal.innerText = `${desalPct}%`;
 
-            // Calculate exact liters
+            // Calculate Liters Daily
             const aiWater = aiVal * RATES.ai;
             const pcWater = pcVal * RATES.pc;
-            const carWater = carVal * RATES.car;
-            const plasticWater = plasticVal * RATES.plastic;
-            // Assume 8 hours of lighting per day for calculation
-            const lightWater = isLed ? (8 * RATES.light_led) : (8 * RATES.light_inc);
-
-            const totalDaily = aiWater + pcWater + carWater + plasticWater + lightWater;
+            const carWater = toggles.ev.checked ? (carVal * RATES.car_ev) : (carVal * RATES.car_gas);
+            const showerWater = toggles.lowflow.checked ? (showerMins * RATES.shower_low) : (showerMins * RATES.shower_std);
+            const lawnWater = toggles.drip.checked ? ((lawnWeekly * RATES.lawn_drip) / 7) : ((lawnWeekly * RATES.lawn_std) / 7);
             
-            // 1 Billion people doing this = X Billion Liters = X Megaliters (where 1 ML = 1M liters)
-            // Total daily * 1,000,000,000 / 1,000,000 = Total daily * 1000
-            const globalMegaLiters = totalDaily * 1000;
+            // Diet Calculation: (Meat meals * meat footprint) + (Veg meals * veg footprint) divided by 7 days
+            const vegWeekly = 21 - meatWeekly;
+            const dietWater = ((meatWeekly * RATES.meat) + (vegWeekly * RATES.veg)) / 7;
+
+            const totalDaily = aiWater + pcWater + carWater + showerWater + lawnWater + dietWater;
+            const globalMegaLiters = totalDaily * 1000; // Scaled to 1 Billion users
 
             // Animate Numbers
             animateValue(dailyTotalEl, parseFloat(dailyTotalEl.innerText), totalDaily, 500);
             animateValue(globalTotalEl, parseFloat(globalTotalEl.innerText), globalMegaLiters, 500);
 
             // Update Charts
-            updateCharts(aiWater, pcWater, carWater, plasticWater, lightWater, totalDaily);
+            updateCharts(aiWater + pcWater, carWater, dietWater, showerWater, lawnWater, totalDaily, desalPct);
         }
 
-        function updateCharts(ai, pc, car, plastic, light, total) {
-            // Update Doughnut
-            breakdownChart.data.datasets[0].data = [ai, pc, car, plastic, light];
+        function updateCharts(tech, transport, diet, shower, lawn, total, desalPct) {
+            // 1. Update Doughnut
+            breakdownChart.data.datasets[0].data = [tech, transport, diet, shower, lawn];
             breakdownChart.update();
 
-            // Update Line Chart Simulation
-            // Base trajectory assuming a "medium" footprint is ~20 liters per day of these specific tasks
-            const footprintRatio = total / 20; 
-            
-            const baseWithdrawal = [60, 65, 70, 75, 80, 85, 90];
-            const newWithdrawal = baseWithdrawal.map((val, index) => {
-                // Compound the impact over time based on user habits
-                const impactFactor = 1 + ((footprintRatio - 1) * (index * 0.05));
-                return Math.min(120, val * impactFactor);
+            // 2. Update Impact Line Chart
+            // Baseline available water index. Desalination offsets the natural decline.
+            // 100% Desalination capacity boosts the 2050 availability index by +25 points
+            const baseAvailability = [100, 98, 95, 91, 88, 85, 80];
+            const modAvailability = baseAvailability.map((val, index) => {
+                const desalBoost = (desalPct / 100) * (index * 4); // Boost increases over time
+                return val + desalBoost;
             });
 
-            impactChart.data.datasets[1].data = newWithdrawal;
+            // Base withdrawal assumes an average footprint of roughly 3500L/day
+            const footprintRatio = total / 3500; 
+            const baseWithdrawal = [60, 65, 70, 75, 80, 85, 90];
+            const modWithdrawal = baseWithdrawal.map((val, index) => {
+                const impactFactor = 1 + ((footprintRatio - 1) * (index * 0.08));
+                return Math.min(130, val * impactFactor);
+            });
+
+            impactChart.data.datasets[0].data = modAvailability;
+            impactChart.data.datasets[1].data = modWithdrawal;
             impactChart.update();
         }
 
@@ -366,7 +456,8 @@
                 if (!startTimestamp) startTimestamp = timestamp;
                 const progress = Math.min((timestamp - startTimestamp) / duration, 1);
                 const current = progress * (end - start) + start;
-                obj.innerHTML = current.toFixed(1);
+                // Add commas for large numbers
+                obj.innerHTML = current.toLocaleString('en-US', { maximumFractionDigits: 0 });
                 if (progress < 1) {
                     window.requestAnimationFrame(step);
                 }
@@ -375,15 +466,32 @@
         }
 
         // Event Listeners
-        [sliders.ai, sliders.pc, sliders.car, sliders.plastic].forEach(slider => {
-            slider.addEventListener('input', calculateFootprint);
+        const allInputs = [inputs.ai, inputs.pc, inputs.car, inputs.meat, inputs.shower, inputs.lawn, inputs.desal];
+        const allToggles = [toggles.ev, toggles.lowflow, toggles.drip];
+
+        allInputs.forEach(input => input.addEventListener('input', calculateFootprint));
+        allToggles.forEach(toggle => toggle.addEventListener('change', calculateFootprint));
+
+        // Vegetarian Toggle Logic
+        let previousMeatValue = 10;
+        toggles.veg.addEventListener('change', (e) => {
+            if (e.target.checked) {
+                previousMeatValue = parseInt(inputs.meat.value) > 0 ? parseInt(inputs.meat.value) : 10;
+                inputs.meat.value = 0;
+            } else {
+                inputs.meat.value = previousMeatValue;
+            }
+            calculateFootprint();
         });
-        ledToggle.addEventListener('change', calculateFootprint);
+
+        inputs.meat.addEventListener('input', (e) => {
+            toggles.veg.checked = parseInt(e.target.value) === 0;
+        });
 
         // Init
         document.addEventListener('DOMContentLoaded', () => {
             initCharts();
-            calculateFootprint(); // Initial calc
+            calculateFootprint();
         });
 
     </script>
