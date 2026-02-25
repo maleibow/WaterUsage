@@ -414,9 +414,9 @@
             const totalDaily = aiWater + pcWater + carWater + showerWater + lawnWater + dietWater;
             const globalMegaLiters = totalDaily * 1000; // Scaled to 1 Billion users
 
-            // Animate Numbers
-            animateValue(dailyTotalEl, parseFloat(dailyTotalEl.innerText), totalDaily, 500);
-            animateValue(globalTotalEl, parseFloat(globalTotalEl.innerText), globalMegaLiters, 500);
+            // Update Totals Instantly (Animation loop removed to prevent crashing/jittering on slider drag)
+            dailyTotalEl.innerHTML = totalDaily.toLocaleString('en-US', { maximumFractionDigits: 0 });
+            globalTotalEl.innerHTML = globalMegaLiters.toLocaleString('en-US', { maximumFractionDigits: 0 });
 
             // Update Charts
             updateCharts(aiWater + pcWater, carWater, dietWater, showerWater, lawnWater, totalDaily, desalPct);
@@ -447,22 +447,6 @@
             impactChart.data.datasets[0].data = modAvailability;
             impactChart.data.datasets[1].data = modWithdrawal;
             impactChart.update();
-        }
-
-        // Helper for smooth number animation
-        function animateValue(obj, start, end, duration) {
-            let startTimestamp = null;
-            const step = (timestamp) => {
-                if (!startTimestamp) startTimestamp = timestamp;
-                const progress = Math.min((timestamp - startTimestamp) / duration, 1);
-                const current = progress * (end - start) + start;
-                // Add commas for large numbers
-                obj.innerHTML = current.toLocaleString('en-US', { maximumFractionDigits: 0 });
-                if (progress < 1) {
-                    window.requestAnimationFrame(step);
-                }
-            };
-            window.requestAnimationFrame(step);
         }
 
         // Event Listeners
